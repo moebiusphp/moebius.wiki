@@ -22,13 +22,13 @@ In this example we'll use coroutines to write `Hello World with Möbius Coroutin
 
 After you have created a folder and run `composer init`, continue with installing `moebius/coroutine`.
 
-```
+```bash
 > composer require moebius/coroutine
 ```
 
 Create a PHP file named `hello-world.php` with the following contents. This first script doesn't use any coroutine functionality, but you will soon see
 
-```
+```php
 <?php
     // we'll import these functions from the M namespace:
     use function M\{
@@ -52,7 +52,7 @@ Create a PHP file named `hello-world.php` with the following contents. This firs
 
 If you want to make this function run in a "coroutine", there is only a tiny modification you need to do. Change the last function call to:
 
-```
+```php
     go(typewriter("Hello World with Möbius Coroutines\n"));
 ```
 
@@ -60,7 +60,7 @@ You won't notice any difference. But this is a coroutine. It works just like any
 
 If you add another call to a coroutine you'll get the idea:
 
-```
+```php
     go(typewriter("Hello World with Möbius Coroutines\n"));
     go(typewriter("This was a demonstration...\n"));
 ```
@@ -69,7 +69,7 @@ Since both of these coroutines sleep for 0.2 seconds between each character - bo
 
 The final thing you need is the `await()` function. The final program could look something like this:
 
-```
+```php
 <?php
     // we'll import these functions from the M namespace:
     use function M\{
@@ -94,7 +94,7 @@ The final thing you need is the `await()` function. The final program could look
 
 This particular combination of await(go(...)) might not seem very useful right now, but in a program where many things are going on - it is so useful that we've created a shorthand function:
 
-```
+```php
     run(typewriter("Hello World"));
     // is the same as
     await(go(typewriter("Hello World")));

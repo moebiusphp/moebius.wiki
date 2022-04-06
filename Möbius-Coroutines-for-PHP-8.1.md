@@ -6,6 +6,16 @@ A coroutine is a fancy word for a completely normal PHP function which can be pa
 
 In other words; your application will NOT be doing two things at the same time. This is not multithreading.
 
+In traditional PHP code, you launch a PHP script, and it loads a bunch of code - perhaps spending 100 MB of precious RAM - to answer a single HTTP request.
+
+With coroutines, that 100 MB of precious RAM can be used to answer many HTTP requests. 
+
+# Unblocked code
+
+Since most code we use today has been written in a synchronous manner, it is important to ensure that Möbius is given an opportunity to switch from one coroutine to another coroutine. The most straight forward way to do that is by calling the function `$fp = M\unblock($fp)` on every stream resource you're using. If that stream is a websocket, or if it is a HTTP request or a file you're reading - Möbius will automatically switch between coroutines whenever PHP would need to wait for data.
+
+In other words: coroutines make sure that the CPU is always ready to do more work - instead of sitting idle waiting for data to arrive.
+
 # Hello World with Möbius Coroutines
 
 In this example we'll use coroutines to write `Hello World with Möbius Coroutines`. We will run the PHP script from the command line - this example is not designed to be used in the typical web-page.
